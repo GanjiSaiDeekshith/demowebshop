@@ -19,14 +19,17 @@ Feature: Demowebshop End-to-End Testing Scenarios
     Then I should see an email required validation error
  
   Scenario Outline: 4. Login with Valid and Invalid Credentials
-    When I click on the Login link
-    And I login with email "<email>" and password "<password>"
-    Then I should see the login status as "<status>"
- 
-    Examples:
-      | email                   | password | status  |
-      | invaliduser@wipro.com   | wrong123 | failure |
-      | validuser@example.com   | valid123 | success |
+
+  Given I navigate to the Demowebshop homepage
+  When I click on the Login link
+  And I login with email "<email>" and password "<password>"
+  Then I should see the login status as "<status>"
+
+Examples:
+| email                     | password  | status   |
+| invaliduser@wipro.com     | wrong123  | failure  |
+| validuser@example.com     | valid123  | success  |
+
  
   Scenario: 5. Adding Multiple Products to Cart & Validating Cart Summary
     When I add "14.1-inch Laptop" to the cart
